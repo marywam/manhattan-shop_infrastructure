@@ -1,0 +1,6 @@
+region       = "us-east-1"
+profile      = "default"
+instance_type = "t3.micro"
+key_name     = "my-ec2-key"
+dockerhub_username = "your_dockerhub_username"
+dockerhub_password = "your_dockerhub_password"
