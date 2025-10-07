@@ -2,10 +2,22 @@ global:
   scrape_interval: 15s
 
 scrape_configs:
-  - job_name: "prometheus"
+  # Backend metrics (Django or FastAPI via /metrics endpoint)
+  - job_name: 'backend'
     static_configs:
-      - targets: ["prometheus:9090"]
+      - targets: ['backend:8000']
 
-  - job_name: "cadvisor"
+  # Frontend (if serving any node metrics or custom exporter)
+  - job_name: 'frontend'
     static_configs:
-      - targets: ["cadvisor:8080"]
+      - targets: ['frontend:80']
+
+  # Postgres exporter
+  - job_name: 'postgres'
+    static_configs:
+      - targets: ['postgres-exporter:9187']
+
+  # Docker metrics
+  - job_name: 'docker'
+    static_configs:
+      - targets: ['cadvisor:8080']
